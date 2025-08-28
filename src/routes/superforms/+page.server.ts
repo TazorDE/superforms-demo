@@ -25,19 +25,19 @@ export const actions = {
     default: async ({ request }) => {
         // @ts-expect-error zod4 and superforms type incompatibility
         const form = await superValidate(request, zod4(schema));
-        console.log('form has been submitted');
         console.log(form);
+        console.log('form has been submitted');
 
         // Handle unsuccessful submission
         if (!form.valid) {
-            console.log('unsuccessful');
+            console.log('unsuccessfully');
             return {
                 success: false
             }
         }
 
         // handle successful submission
-        console.log('successful');
+        console.log('successfully');
         return {
             success: true
         }
